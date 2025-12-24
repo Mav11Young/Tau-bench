@@ -39,6 +39,10 @@ from tau2.domains.telecom.environment import (
 from tau2.domains.telecom.environment import (
     get_tasks_split as telecom_domain_get_tasks_split,
 )
+from tau2.domains.multiwoz.environment import (
+    get_environment as multiwoz_domain_get_environment,
+    get_tasks as multiwoz_domain_get_tasks
+)
 from tau2.environment.environment import Environment
 from tau2.user.base import BaseUser
 from tau2.user.user_simulator import DummyUser, UserSimulator
@@ -243,6 +247,9 @@ try:
         "telecom-workflow",
         get_task_splits=telecom_domain_get_tasks_split,
     )
+
+    registry.register_domain(multiwoz_domain_get_environment, "multiwoz")
+    registry.register_tasks(multiwoz_domain_get_tasks, "multiwoz")
 
     logger.debug(
         f"Default components registered successfully. Registry info: {json.dumps(registry.get_info().model_dump(), indent=2)}"

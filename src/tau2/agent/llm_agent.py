@@ -28,7 +28,9 @@ In each turn you can either:
 - Make a tool call.
 You cannot do both at the same time.
 
-Try to be helpful and always follow the policy. Always make sure you generate valid JSON only.
+Try to be helpful and always follow the policy.
+
+IMPORTANT: Do NOT output JSON strings in your message content. If you need to search or book, use the provided tools/functions natively.
 """.strip()
 
 SYSTEM_PROMPT = """
